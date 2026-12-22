@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>ScrnShare Support</title>
 <meta name="description" content="Help with setting up your Mac, connecting, away from home, and your ScrnShare purchase.">
@@ -17,8 +17,7 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+<meta name="theme-color" content="#3b1c5e">
 <link rel="icon" href="/img/icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/img/icon-180.png">
 <link rel="stylesheet" href="/style.css">
@@ -40,7 +39,7 @@
 
 <main id="main" class="page">
   <div class="wrap">
-    <h1>Support</h1>
+    <div class="band"><h1>Support</h1></div>
     <p class="lead">Help with setting up, connecting and your purchase.</p>
     <div class="contact">
       <p>Questions or trouble? Send us an email. It helps to say which iPhone or iPad you use and which version of macOS the Mac runs.</p>
@@ -55,7 +54,7 @@
       <li>Click the <span aria-label="info">ⓘ</span> button next to it and check that your user is allowed to connect.</li>
     </ol>
     <p>If Remote Management is on, it covers Screen Sharing: allow your user under its <span aria-label="info">ⓘ</span> instead.</p>
-    <p>You sign in with the Mac’s own user name and password, the same ones you use at the Mac.</p>
+    <p>You sign in with the user name and password you use at the Mac itself.</p>
 
     <h2 id="find">Your Mac doesn’t show up, or won’t connect</h2>
     <ul>
@@ -71,20 +70,20 @@
     <ol>
       <li>Install Tailscale on the Mac and on your iPhone or iPad, sign in to the same account on both, and turn it on on both.</li>
       <li>Keep the Mac awake, with Tailscale running.</li>
-      <li>While you’re still at home, with Tailscale on, connect to the Mac once in ScrnShare. It remembers how to reach the Mac from anywhere. For a Mac you added by its address, type its Tailscale name under Away from Home in the Mac’s info.</li>
+      <li>While you’re still at home, with Tailscale on, connect to the Mac once in ScrnShare. It remembers how to reach the Mac from anywhere. For a Mac you added by its address, type its Tailscale name under Away from Home in its info screen.</li>
     </ol>
-    <p>The same steps are in ScrnShare under Settings, then Away from Home. Tailscale encrypts everything between your devices. The Mac’s own screen sharing doesn’t, so ScrnShare won’t connect to a Mac over the open internet without it. For Tailscale sign-in problems, see <a href="https://tailscale.com/kb">Tailscale’s help</a>.</p>
+    <p>The same steps are in ScrnShare under Settings, then Away from Home. Tailscale encrypts everything between your devices. The screen sharing built into the Mac doesn’t, so ScrnShare won’t connect to a Mac over the open internet without it. For Tailscale sign-in problems, see <a href="https://tailscale.com/kb">Tailscale’s help</a>.</p>
 
     <h2 id="use">Using your Mac</h2>
     <ul>
       <li>Slide one finger to move the pointer, tap to click, tap with two fingers to right-click, and slide two fingers to scroll. The full list is in Settings, then Gestures.</li>
-      <li>To touch the Mac’s screen directly, tap ••• and choose Pointer, then Direct Touch.</li>
+      <li>To touch the Mac screen directly, tap ••• and choose Pointer, then Direct Touch.</li>
       <li>The keyboard button opens a whole Mac keyboard, with Command, Option, Control, arrows and function keys. It has the U.S. layout.</li>
       <li>If the Mac has more than one display, switch between them from •••, then Display.</li>
     </ul>
 
     <h2 id="devices">Your other iPhone and iPad</h2>
-    <p>Your list of Macs syncs to your other devices through your own iCloud. Passwords don’t: ScrnShare keeps each one in the Keychain of the device you typed it on, so you sign in once on each device.</p>
+    <p>Your list of computers syncs to your other devices through your own iCloud. Passwords don’t: ScrnShare keeps each one in the Keychain of the device you typed it on, so you sign in once on each device.</p>
 
     <h2 id="purchase">Free trial and purchase</h2>
     <p>Everything is free for 7 days, starting when you tap Start Free Trial. After that, opening a Mac, at home or away, needs a one-time purchase of $4.99, which unlocks ScrnShare for good. It isn’t a subscription, and nothing is charged when the trial ends.</p>
@@ -94,8 +93,8 @@
     </ul>
 
     <h2 id="delete">Remove a Mac or your data</h2>
-    <p>Delete a Mac in ScrnShare and it’s removed from your other devices too, along with its saved password on this device. If you delete the app first, your saved Macs and groups stay in your iCloud, so delete them before the app if you want everything gone.</p>
-    <p>If you also saved a Mac’s password on another iPhone or iPad, turn off Remember Password in the Mac’s info there before you delete the Mac: deleting it on one device doesn’t remove the password from the others.</p>
+    <p>Delete a Mac in ScrnShare and it’s removed from your other devices too, along with its saved password on this device. If you delete the app first, your saved computers and groups stay in your iCloud, so delete them before the app if you want everything gone.</p>
+    <p>If you also saved a Mac password on another iPhone or iPad, turn off Remember Password in its info screen there before you delete the Mac: deleting it on one device doesn’t remove the password from the others.</p>
 
   </div>
 </main>
