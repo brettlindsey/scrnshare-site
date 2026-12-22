@@ -1,0 +1,66 @@
+// The first view: a window from the picture stands under the sentence. Scrolling grows it until it is the whole picture,
+// and site/far.js takes over from there. With Reduce Motion it cuts from one to the other.
+(() => {
+  const scene = document.querySelector('.scene'), svg = scene.querySelector('svg');
+  const poster = scene.querySelector('.poster'), title = poster.querySelector('h1'), buy = poster.querySelector('.buy');
+  const still = matchMedia('(prefers-reduced-motion: reduce)');
+  const narrow = matchMedia('(max-width: 820px) and (min-height: 561px), (max-width: 560px)');
+  const clamp = (x) => Math.min(1, Math.max(0, x)), mix = (a, b, t) => a + (b - a) * t;
+  const part = (x, from, to) => { const t = clamp((x - from) / (to - from)); return t * t * (3 - 2 * t); };
+  const WINDOW = [412.5, 120, 775, 587]; // where far.js draws it, in its 1600 × 1000 picture
+
+  let size;
+  let risen = still.matches ? 1 : 0; // the window rises into place once, as the page opens
+  const measure = () => {
+    const W = scene.clientWidth, H = scene.clientHeight, w = svg.clientWidth, h = svg.clientHeight;
+    const s = Math.max(w / 1600, h / 1000), [x, y, a, b] = WINDOW;
+    const under = buy.offsetTop + buy.offsetHeight + 18;
+    // Beside the sentence, the window starts below every line long enough to reach it.
+    title.style.transform = '';
+    const words = document.createRange();
+    words.selectNodeContents(title);
+    const top = scene.getBoundingClientRect().top;
+    const lines = [...words.getClientRects()].filter((line) => line.right > W * .535 - 12);
+    const below = Math.max(0, ...lines.map((line) => line.bottom - top + 6));
+    size = {
+      W, H, w, h, left: parseFloat(getComputedStyle(svg).marginLeft),
+      x: w / 2 + (x - 800) * s, y: h / 2 + (y - 500) * s, a: a * s, b: b * s,
+      from: narrow.matches ? [W * .08, Math.max(H * .665, under), W * .84] : [W * .535, Math.max(H * .5, below), W * .43],
+    };
+  };
+  const draw = () => {
+    const { W, H, w, h, left, x, y, a, b, from } = size;
+    let q = clamp(scrollY / (H * .95));
+    if (still.matches) q = q < .5 ? 0 : 1;
+    const t = part(q, 0, 1), rest = 1 - part(q, .15, .95), k = mix(from[2] / a, 1, t);
+    const px = mix(from[0] - left, x, t), py = mix(from[1], y, t) + (1 - risen) * H * .6 * (1 - t);
+    svg.style.transform = q < 1 ? `translate(${px - x * k}px, ${py - y * k}px) scale(${k})` : '';
+    svg.style.clipPath = q < 1 ? `inset(${y * rest}px ${(w - x - a) * rest}px ${(h - y - b) * rest}px ${x * rest}px round ${18 * rest}px)` : '';
+    svg.style.overflow = q < 1 ? 'visible' : ''; // on a phone the window is wider than the part of the picture that shows
+    title.style.transform = `translateY(${-t * H * .5}px)`;
+    poster.style.opacity = 1 - part(q, .72, .96);
+  };
+
+  measure();
+  draw();
+  if (!still.matches) {
+    let begun;
+    const rise = (now) => {
+      begun ??= now + 250;
+      const x = clamp((now - begun) / 1100);
+      risen = 1 - (1 - x) ** 3;
+      draw();
+      if (x < 1) requestAnimationFrame(rise);
+    };
+    requestAnimationFrame(rise);
+  }
+  let asked = false;
+  addEventListener('scroll', () => {
+    if (asked) return;
+    asked = true;
+    requestAnimationFrame(() => { asked = false; draw(); });
+  }, { passive: true });
+  const again = () => { measure(); draw(); };
+  addEventListener('resize', again);
+  document.fonts.ready.then(again);
+})();
