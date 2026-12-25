@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>ScrnShare Terms of Use</title>
 <meta name="description" content="The terms for using ScrnShare, its free trial and its one-time purchase.">
@@ -21,18 +21,22 @@
 <link rel="icon" href="/img/icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/img/icon-180.png">
 <link rel="stylesheet" href="/style.css">
+<script src="/menu.js" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 
 <header class="top">
   <div class="wrap">
-    <a class="brand" href="/"><img src="/img/icon.svg" alt="" width="28" height="28">ScrnShare</a>
-    <nav aria-label="Site">
-      <a href="/support/">Support</a>
-      <a href="/privacy/">Privacy</a>
-      <a class="hide-small" href="/terms/" aria-current="page">Terms</a>
-    </nav>
+    <a class="brand" href="/"><svg viewBox="20 23.5 60 53" fill="currentColor" aria-hidden="true"><rect x="20" y="23.5" width="28.5" height="25.5" rx="5.2"/><g opacity=".5"><rect x="51.5" y="23.5" width="28.5" height="25.5" rx="5.2"/><rect x="20" y="51" width="28.5" height="25.5" rx="5.2"/><rect x="51.5" y="51" width="28.5" height="25.5" rx="5.2"/></g></svg>ScrnShare</a>
+    <details class="menu">
+      <summary aria-label="Menu"><span class="lines" aria-hidden="true"><i></i><i></i><i></i></span></summary>
+      <nav aria-label="Site">
+        <a href="/support/">Support</a>
+        <a href="/privacy/">Privacy</a>
+        <a href="/terms/" aria-current="page">Terms</a>
+      </nav>
+    </details>
   </div>
 </header>
 

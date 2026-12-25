@@ -6,7 +6,7 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self'; font-src 'self'; connect-src https://abacus.jasoncameron.dev; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>ScrnShare: control your Mac from iPhone and iPad</title>
-<meta name="description" content="See and control any Mac you own from iPhone and iPad. No account, no ads, no tracking. Free for 7 days, then 99¢ once.">
+<meta name="description" content="See and control any Mac you own from iPhone and iPad. No account, no ads, no tracking.">
 <link rel="canonical" href="https://scrnshare.co/">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="ScrnShare">
@@ -17,10 +17,12 @@
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#ff8266">
+<meta name="theme-color" content="#8ccbff">
 <link rel="icon" href="/img/icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/img/icon-180.png">
 <link rel="stylesheet" href="/style.css">
+<script src="/color.js"></script>
+<script src="/menu.js" defer></script>
 <script src="/far.js" defer></script>
 <script src="/first.js" defer></script>
 <script src="/devices.js" defer></script>
@@ -31,12 +33,15 @@
 
 <header class="top">
   <div class="wrap">
-    <a class="brand" href="/"><img src="/img/icon.svg" alt="" width="28" height="28">ScrnShare</a>
-    <nav aria-label="Site">
-      <a href="/support/">Support</a>
-      <a href="/privacy/">Privacy</a>
-      <a class="hide-small" href="/terms/">Terms</a>
-    </nav>
+    <a class="brand" href="/"><svg viewBox="20 23.5 60 53" fill="currentColor" aria-hidden="true"><rect x="20" y="23.5" width="28.5" height="25.5" rx="5.2"/><g opacity=".5"><rect x="51.5" y="23.5" width="28.5" height="25.5" rx="5.2"/><rect x="20" y="51" width="28.5" height="25.5" rx="5.2"/><rect x="51.5" y="51" width="28.5" height="25.5" rx="5.2"/></g></svg>ScrnShare</a>
+    <details class="menu">
+      <summary aria-label="Menu"><span class="lines" aria-hidden="true"><i></i><i></i><i></i></span></summary>
+      <nav aria-label="Site">
+        <a href="/support/">Support</a>
+        <a href="/privacy/">Privacy</a>
+        <a href="/terms/">Terms</a>
+      </nav>
+    </details>
   </div>
 </header>
 
@@ -47,7 +52,7 @@
         <h1>See and control your Mac from your iPhone or iPad.</h1>
         <div class="buy">
           <p class="store">Coming soon to the App Store</p>
-          <p class="price">Free for 7 days, then 99¢ once.</p>
+          <a class="badge" href="https://apps.apple.com/app/id6849929686" hidden><img src="/img/app-store.svg" width="162" height="54" alt="Download on the App Store"></a>
         </div>
       </div>
       <svg id="far" aria-hidden="true" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice"></svg>
@@ -93,17 +98,18 @@
         <span class="session" aria-hidden="true"><span class="mac"><span class="desk"><img src="/img/desktop.webp" width="1280" height="800" alt=""><img class="boat" src="/img/boat.svg" width="150" height="118" alt=""><i class="head"></i><img class="pointer" src="/img/pointer.svg" width="24" height="34" alt=""></span></span></span>
       </li>
       <li class="ipad">
-        <img src="/img/ipad.webp" width="1082" height="1500" alt="ScrnShare on iPad: groups on the left, a picture of each Mac on the right">
-        <span class="session" aria-hidden="true"><img src="/img/ipad-mac.webp" width="1082" height="1500" alt=""><span class="mac"><span class="desk"><img src="/img/desktop.webp" width="1280" height="800" alt=""><img class="boat" src="/img/boat.svg" width="150" height="118" alt=""><i class="head"></i><img class="pointer" src="/img/pointer.svg" width="24" height="34" alt=""></span></span></span>
+        <img src="/img/ipad.webp" width="1500" height="1082" alt="ScrnShare on an iPad held sideways: a Mac desktop filling the screen">
+        <span class="session" aria-hidden="true"><span class="mac"><span class="desk"><img src="/img/desktop-ipad.webp" width="1440" height="947" alt=""><img class="boat" src="/img/boat.svg" width="150" height="118" alt=""><i class="head"></i><img class="pointer" src="/img/pointer.svg" width="24" height="34" alt=""></span></span></span>
       </li>
     </ul>
     <button class="pause" type="button" hidden>Pause</button>
   </section>
 
   <section class="once">
-    <h2>99¢, however far.</h2>
-    <p>You pay once, after 7 free days. No account, no ads, no tracking. Mac passwords stay on your device.</p>
+    <h2>Your Mac, however far.</h2>
+    <p>No account, no ads, no tracking. Mac passwords stay on your device.</p>
     <p class="store">Coming soon to the App Store</p>
+    <a class="store" href="https://apps.apple.com/app/id6849929686" hidden>Get ScrnShare</a>
   </section>
 </main>
 

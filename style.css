@@ -8,7 +8,7 @@
   --plum: #3b1c5e;
   --ink: #24123b;
   --cream: #fff3dc;
-  --coral: #ff8266;
+  --ground: #8ccbff; /* the home page's first view and last section; site/color.js picks another on each visit */
   --bg: #ffffff;
   --bg-alt: #f6f1fa;
   --text: #24123b;
@@ -60,30 +60,55 @@ p { text-wrap: pretty; }
 .top { position: relative; z-index: 5; background: var(--plum); color: #fff; }
 .top .wrap { display: flex; align-items: center; justify-content: space-between; height: 68px; }
 .top a { display: inline-flex; align-items: center; min-height: 44px; color: #fff; text-decoration: none; font-weight: 600; font-size: 16px; }
-.top .brand { gap: 10px; font-size: 19px; letter-spacing: -.02em; }
-.brand img { width: 30px; height: 30px; }
-.top nav { display: flex; gap: clamp(14px, 2.2vw, 28px); }
-.top nav a:hover, .top nav a[aria-current="page"] { text-decoration: underline; }
+.top .brand { gap: 10px; font-size: 21px; font-weight: 700; letter-spacing: -.02em; }
+/* The icon's four tiles, in the color of the words. */
+.brand svg { flex: none; width: 29px; height: 26px; }
+
+/* The menu: three lines that turn into a cross. It opens without a script; site/menu.js only closes it again. */
+.menu { position: relative; }
+.menu summary { display: grid; place-items: center; width: 48px; height: 48px; margin-right: -11px; border-radius: 24px; cursor: pointer; list-style: none; -webkit-tap-highlight-color: transparent; }
+.menu summary::-webkit-details-marker { display: none; }
+.lines { position: relative; width: 26px; height: 18px; }
+.lines i { position: absolute; left: 0; top: 7.75px; width: 100%; height: 2.5px; border-radius: 2px; background: currentColor; transition: transform .28s cubic-bezier(.3, .7, .2, 1), opacity .16s; }
+.lines i:first-child { transform: translateY(-7.75px); }
+.lines i:last-child { transform: translateY(7.75px); }
+.menu summary:hover .lines i:first-child { transform: translateY(-9px); }
+.menu summary:hover .lines i:last-child { transform: translateY(9px); }
+.menu[open] summary .lines i:first-child { transform: rotate(45deg); }
+.menu[open] summary .lines i:nth-child(2) { opacity: 0; transform: scaleX(.3); }
+.menu[open] summary .lines i:last-child { transform: rotate(-45deg); }
+.menu nav { position: absolute; right: 0; top: 54px; width: 200px; padding: 8px; border-radius: 22px; background: #fff; box-shadow: 0 14px 44px #24123b40; transform-origin: calc(100% - 13px) 0; animation: menu .22s cubic-bezier(.2, .8, .2, 1); }
+.top .menu nav a { display: flex; min-height: 48px; padding: 0 16px; border-radius: 14px; color: var(--ink); font-size: 18px; }
+.menu nav a:hover, .menu nav a[aria-current="page"] { background: #f1eaf7; }
+.top .menu nav :focus-visible { outline-color: var(--ink); outline-offset: -3px; }
+@keyframes menu { from { opacity: 0; transform: translateY(-6px) scale(.96); } }
+@media (forced-colors: active) { .lines i { background: CanvasText; forced-color-adjust: none; } } /* Windows' high-contrast mode drops backgrounds */
+@media (prefers-reduced-motion: reduce) { .lines i { transition: none; } .menu nav { animation: none; } }
 .top :focus-visible, .story :focus-visible { outline-color: #fff; }
 
 /* Home: the words scroll past a picture that stays put. site/far.js draws the picture. */
 
 .home { background: var(--plum); }
 .home .top { position: absolute; left: 0; right: 0; background: none; }
-.home .top a { color: var(--ink); }
+.home .top { color: var(--ink); }
+.home .top a { color: inherit; }
 .home .top :focus-visible { outline-color: var(--ink); }
 .story { position: relative; color: #fff; }
 .scene { position: sticky; top: 0; height: 100vh; height: 100lvh; overflow: hidden; background: var(--plum); }
 .scene svg { position: absolute; left: 0; top: 0; width: 100%; height: 100%; transform-origin: 0 0; will-change: transform; }
 
-/* The first view: one sentence on coral, with a window from the picture under it. site/first.js grows the window until
+/* The first view: one sentence on a plain color, with a window from the picture under it. site/first.js grows the window until
    it is the whole picture. */
-.poster { position: absolute; inset: 0; padding: calc(68px + 3.5vh) var(--side-r) 0 var(--side-l); background: var(--coral); color: var(--ink); }
+.poster { position: absolute; inset: 0; padding: calc(68px + 3.5vh) var(--side-r) 0 var(--side-l); background: var(--ground); color: var(--ink); }
 .poster h1 { max-width: 10.6em; font-size: min(9.6vw, 16.4vh); text-wrap: wrap; }
 .poster .buy { position: absolute; left: var(--side-l); bottom: 5vh; bottom: calc(5vh + 100lvh - 100svh); } /* above the browser's own bars */
 .poster p { margin: 0; }
 .home .poster .store { margin: 0; background: var(--ink); color: #fff; }
-.poster .price { margin-top: 10px; font-size: 17px; }
+/* Apple's own badge, unchanged. It and the last section's link are hidden until the app is out. */
+.badge { display: inline-block; border-radius: 10px; }
+.badge img { display: block; width: auto; height: 54px; }
+.badge[hidden], .store[hidden] { display: none !important; }
+.home a.store { text-decoration: none; }
 .open { height: 130vh; }
 .steps { position: relative; margin-top: -100vh; margin-top: -100lvh; }
 .step { min-height: 170vh; display: flex; align-items: center; padding: 0 var(--side-r) 0 var(--side-l); }
@@ -100,32 +125,34 @@ p { text-wrap: pretty; }
 .bring h2 { font-size: clamp(46px, 7.4vw, 130px); margin-bottom: clamp(30px, 5vw, 70px); }
 
 /* The three devices share one scale, --mm, so each is the right size next to the others: Apple's published sizes in
-   millimeters, plus the side buttons (iPhone 18 Pro, an open iPhone Duo, iPad Air 11-inch). The pictures are Apple's
+   millimeters, plus the side buttons (iPhone 18 Pro, an open iPhone Duo, iPad Air 11-inch on its side). The pictures are Apple's
    own frames with the app's screens in them; Apple's rules say to add nothing, not even a shadow. */
-.devices { --mm: min(.2vw, 2.7px); list-style: none; margin: 0; padding: 0; display: flex; justify-content: center; align-items: flex-end; gap: calc(14 * var(--mm)); }
+.devices { --mm: min(.178vw, 2.4px); list-style: none; margin: 0; padding: 0; display: flex; justify-content: center; align-items: flex-end; gap: calc(14 * var(--mm)); }
 .devices li { position: relative; flex: none; }
 .devices img { display: block; width: calc(var(--w) * var(--mm)); height: auto; }
 .iphone { --w: 72.8; }
 .duo { --w: 165; }
-.ipad { --w: 179.3; }
+.ipad { --w: 248.6; }
 
 /* What the app does on each device. The devices stay still: only the app moves, inside the screen. .session lies over the
    picture (the app's own session screen, clear where the device shows), and .mac is where the Mac's desktop is in it. */
 .session, .mac, .desk > * { position: absolute; }
 .session { inset: 0; }
-.iphone .session, .ipad .session { opacity: 0; }
+.iphone .session { opacity: 0; }
 .mac { overflow: hidden; }
 .iphone .mac { left: 4.305%; top: 33.7%; width: 91.4%; height: 44.33%; }
 .duo .mac { left: 2.12%; top: 9.42%; width: 95.49%; height: 43.95%; }
-.ipad .mac { left: 5.9%; top: 31.97%; width: 87.99%; height: 39.67%; }
+.ipad .mac { left: 4.4%; top: 10.82%; width: 91.33%; height: 83.26%; border-radius: 0 0 1.6% 1.6% / 0 0 2.4% 2.4%; }
 .desk { position: absolute; left: 0; top: 0; width: 100%; aspect-ratio: 1.6; container-type: inline-size; }
 .iphone .desk { width: 160%; }
+.ipad .desk { aspect-ratio: 1770 / 1164; }
 .devices .desk img { width: 100%; }
 .devices .desk .boat { left: 17.66%; top: 34%; width: 11.72%; }
 .devices .desk .pointer { left: 86.9%; top: 32.8%; width: 1.9%; }
+.ipad .desk .boat { left: 16.61%; top: 31.58%; width: 12.84%; }
+.ipad .desk .pointer { left: 81.92%; top: 26.63%; width: 1.7%; }
 .desk .head { left: 14%; top: 54.6%; width: .24%; height: 18.6%; border-radius: 1cqw; background: #fff; }
-.moving .iphone .session, .moving .ipad .session { animation: visit 14s infinite both; }
-.moving .ipad .session { animation-delay: -7s; }
+.moving .iphone .session { animation: visit 14s infinite both; }
 .moving .boat { animation: sail 14s ease-in-out infinite alternate; }
 .moving .head { animation: play 14s linear infinite; }
 .moving .pointer { animation: point 14s ease-in-out infinite; }
@@ -138,10 +165,15 @@ p { text-wrap: pretty; }
 .pause[hidden] { display: none; }
 .bring :focus-visible { outline-color: var(--ink); }
 
-.once { position: relative; background: var(--coral); color: var(--ink); padding: clamp(70px, 9vw, 140px) var(--side-r) clamp(70px, 9vw, 140px) var(--side-l); }
+.once { position: relative; background: var(--ground); color: var(--ink); padding: clamp(70px, 9vw, 140px) var(--side-r) clamp(70px, 9vw, 140px) var(--side-l); }
 .once h2 { font-size: clamp(54px, 11vw, 176px); }
 .once p { max-width: 40ch; margin: 22px 0 0; font-size: clamp(18px, 1.7vw, 25px); line-height: 1.4; font-weight: 500; }
 .once .store { background: var(--ink); color: #fff; }
+
+/* White words, on the two dark colors in site/color.js. */
+.white-words .home .top, .white-words .poster, .white-words .once { color: #fff; }
+.white-words .home .top summary:focus-visible, .white-words .home .top .brand:focus-visible, .white-words .once :focus-visible { outline-color: #fff; }
+.white-words .home .poster .store, .white-words .once .store { background: #fff; color: var(--ink); }
 
 /* Text pages: support, privacy, terms */
 
@@ -210,8 +242,4 @@ p { text-wrap: pretty; }
   .step h1, .step h2 { font-size: clamp(28px, 4.8vw, 56px); }
   .step p { font-size: 16px; margin-top: 8px; }
   .home .step .store { margin-top: 12px; min-height: 46px; font-size: 16px; }
-}
-
-@media (max-width: 400px) {
-  .top nav a.hide-small { display: none; }
 }

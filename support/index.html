@@ -21,6 +21,7 @@
 <link rel="icon" href="/img/icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/img/icon-180.png">
 <link rel="stylesheet" href="/style.css">
+<script src="/menu.js" defer></script>
 <script src="/mail.js" defer></script>
 </head>
 <body>
@@ -28,12 +29,15 @@
 
 <header class="top">
   <div class="wrap">
-    <a class="brand" href="/"><img src="/img/icon.svg" alt="" width="28" height="28">ScrnShare</a>
-    <nav aria-label="Site">
-      <a href="/support/" aria-current="page">Support</a>
-      <a href="/privacy/">Privacy</a>
-      <a class="hide-small" href="/terms/">Terms</a>
-    </nav>
+    <a class="brand" href="/"><svg viewBox="20 23.5 60 53" fill="currentColor" aria-hidden="true"><rect x="20" y="23.5" width="28.5" height="25.5" rx="5.2"/><g opacity=".5"><rect x="51.5" y="23.5" width="28.5" height="25.5" rx="5.2"/><rect x="20" y="51" width="28.5" height="25.5" rx="5.2"/><rect x="51.5" y="51" width="28.5" height="25.5" rx="5.2"/></g></svg>ScrnShare</a>
+    <details class="menu">
+      <summary aria-label="Menu"><span class="lines" aria-hidden="true"><i></i><i></i><i></i></span></summary>
+      <nav aria-label="Site">
+        <a href="/support/" aria-current="page">Support</a>
+        <a href="/privacy/">Privacy</a>
+        <a href="/terms/">Terms</a>
+      </nav>
+    </details>
   </div>
 </header>
 
@@ -86,7 +90,7 @@
     <p>Your list of computers syncs to your other devices through your own iCloud. Passwords don’t: ScrnShare keeps each one in the Keychain of the device you typed it on, so you sign in once on each device.</p>
 
     <h2 id="purchase">Free trial and purchase</h2>
-    <p>Everything is free for 7 days, starting when you tap Start Free Trial. After that, opening a Mac, at home or away, needs a one-time purchase of 99¢, which unlocks ScrnShare for good. It isn’t a subscription, and nothing is charged when the trial ends.</p>
+    <p>Everything is free for 7 days, starting when you tap Start Free Trial. After that, opening a Mac, at home or away, needs a one-time purchase, which unlocks ScrnShare for good. It isn’t a subscription, and nothing is charged when the trial ends.</p>
     <ul>
       <li>One purchase covers every iPhone and iPad signed in to your Apple Account, and your family if you use Family Sharing. If it doesn’t show on another device, open Settings in ScrnShare and tap Restore Purchase.</li>
       <li>Apple handles payment and refunds. To ask for a refund, go to <a href="https://reportaproblem.apple.com">reportaproblem.apple.com</a>.</li>
