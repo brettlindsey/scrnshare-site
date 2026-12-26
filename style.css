@@ -117,11 +117,13 @@ p { text-wrap: pretty; }
 @keyframes dip { 0%, 45%, 100% { transform: translateY(-3px); } 70% { transform: translateY(6px); } }
 @media (prefers-reduced-motion: reduce) { .hint svg { animation: none; } }
 .poster p { margin: 0; }
-.home .poster .store { margin: 0; background: var(--ink); color: #fff; }
-/* Apple's own badge, unchanged. It and the last section's link are hidden until the app is out. */
+/* Apple's own badge, unchanged, with nothing closer than a quarter of its height. */
 .badge { display: inline-block; border-radius: 10px; }
+.poster .soon { flex: 1; margin-left: 14px; font-size: 16px; font-weight: 700; line-height: 1.15; }
+@media (max-width: 374px) { .poster .soon { font-size: 14px; } }
+@media (max-width: 640px) and (min-width: 561px) and (max-height: 560px) { .poster .soon { display: none; } } /* no room; the last section says it too */
 .badge img { display: block; width: auto; height: 54px; }
-.badge[hidden], .store[hidden] { display: none !important; }
+.store[hidden] { display: none !important; }
 .home a.store { text-decoration: none; }
 .open { height: 130vh; }
 .steps { position: relative; margin-top: -100vh; margin-top: -100lvh; }
@@ -189,7 +191,7 @@ p { text-wrap: pretty; }
 /* White words, on the two dark colors in site/color.js. */
 .white-words .home .top, .white-words .poster, .white-words .once { color: #fff; }
 .white-words .home .top summary:focus-visible, .white-words .home .top .brand:focus-visible, .white-words .once :focus-visible { outline-color: #fff; }
-.white-words .home .poster .store, .white-words .once .store { background: #fff; color: var(--ink); }
+.white-words .once .store { background: #fff; color: var(--ink); }
 
 /* Text pages: support, privacy, terms */
 
@@ -240,7 +242,6 @@ p { text-wrap: pretty; }
   .open { height: 200vh; } /* the first words wait until the picture is whole */
   .poster h1 { font-size: min(15.4vw, 9.6vh); }
   .poster .buy { position: static; margin: 20px calc(8vw - var(--side-r)) 0 0; } /* as far as the window's right edge */
-  .home .poster .store { padding: 10px min(20px, 4vw); font-size: min(18px, 4.4vw); }
   .step > div { position: sticky; bottom: 0; width: 100%; border-radius: 0; padding: 22px var(--side-r) 30px var(--side-l); }
   .step h1, .step h2 { font-size: clamp(40px, 12vw, 88px); }
   .step p { margin-top: 12px; }
@@ -254,7 +255,6 @@ p { text-wrap: pretty; }
 /* Phones on their side: the words on the left, the picture on the right. */
 @media (max-height: 560px) and (min-width: 561px) {
   .poster h1 { font-size: 12.5vh; }
-  .home .poster .store { padding: 10px min(20px, 2.1vw); font-size: min(18px, 2.35vw); }
   .scene #far { width: 54%; margin-left: 46%; }
   .step > div { width: calc(46vw - var(--side-l) - 20px); padding: 0; border-radius: 0; }
   .step h1, .step h2 { font-size: clamp(28px, 4.8vw, 56px); }
