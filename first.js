@@ -42,7 +42,7 @@
     svg.style.overflow = q < 1 ? 'visible' : ''; // on a phone the window is wider than the part of the picture that shows
     title.style.transform = `translateY(${-t * H * .5}px)`;
     poster.style.opacity = 1 - part(q, .72, .96);
-    poster.style.pointerEvents = q > .96 ? 'none' : ''; // so nothing on it can be tapped once it can't be seen
+    buy.style.visibility = q > .96 ? 'hidden' : ''; // the badge can't be tapped or tabbed to once it can't be seen; the headline stays for screen readers
     return ready && risen < 1;
   };
   const aim = () => {
