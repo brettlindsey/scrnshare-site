@@ -81,9 +81,12 @@ p { text-wrap: pretty; }
 .top .menu nav a { display: flex; min-height: 48px; padding: 0 16px; border-radius: 14px; color: var(--ink); font-size: 18px; }
 .menu nav a:hover, .menu nav a[aria-current="page"] { background: #f1eaf7; }
 .top .menu nav :focus-visible { outline-color: var(--ink); outline-offset: -3px; }
+/* Closing fades too, in browsers that can keep the links there until it's done. */
+.menu::details-content { opacity: 0; transition: opacity .16s, content-visibility .16s allow-discrete; }
+.menu[open]::details-content { opacity: 1; }
 @keyframes menu { from { opacity: 0; transform: translateY(-6px) scale(.96); } }
 @media (forced-colors: active) { .lines i { background: CanvasText; forced-color-adjust: none; } } /* Windows' high-contrast mode drops backgrounds */
-@media (prefers-reduced-motion: reduce) { .lines i { transition: none; } .menu nav { animation: none; } }
+@media (prefers-reduced-motion: reduce) { .lines i { transition: none; } .menu nav { animation: none; } .menu::details-content { transition: none; } }
 .top :focus-visible, .story :focus-visible { outline-color: #fff; }
 
 /* Home: the words scroll past a picture that stays put. site/far.js draws the picture. */
@@ -100,6 +103,7 @@ p { text-wrap: pretty; }
 /* The first view: one sentence on a plain color, with a window from the picture under it. site/first.js grows the window until
    it is the whole picture. */
 .poster { position: absolute; inset: 0; padding: calc(68px + 3.5vh) var(--side-r) 0 var(--side-l); background: var(--ground); color: var(--ink); }
+.poster, .poster h1 { will-change: transform, opacity; }
 .poster h1 { max-width: 10.6em; font-size: min(9.6vw, 16.4vh); text-wrap: wrap; }
 .poster .buy { position: absolute; left: var(--side-l); bottom: 5vh; bottom: calc(5vh + 100lvh - 100svh); } /* above the browser's own bars */
 .poster p { margin: 0; }
@@ -157,9 +161,9 @@ p { text-wrap: pretty; }
 .moving .head { animation: play 14s linear infinite; }
 .moving .pointer { animation: point 14s ease-in-out infinite; }
 .devices.moving.paused * { animation-play-state: paused; }
-@keyframes visit { 0%, 26% { opacity: 0; } 30%, 94% { opacity: 1; } 98%, 100% { opacity: 0; } }
-@keyframes sail { from { transform: translateX(-4cqw); } 50% { transform: translate(5cqw, .5cqw) rotate(1.5deg); } to { transform: translateX(14cqw); } }
-@keyframes play { from { transform: none; } to { transform: translateX(42cqw); } }
+@keyframes visit { 0%, 25% { opacity: 0; } 31%, 93% { opacity: 1; } 99%, 100% { opacity: 0; } }
+@keyframes sail { from { transform: translateX(-4cqw); } to { transform: translateX(14cqw); } }
+@keyframes play { from { transform: none; opacity: 0; } 3%, 97% { opacity: 1; } to { transform: translateX(42cqw); opacity: 0; } }
 @keyframes point { 0%, 30% { transform: none; } 42%, 52% { transform: translate(-40cqw, 7cqw); } 64%, 74% { transform: translate(-62cqw, 5cqw); } 88%, 100% { transform: none; } }
 .pause { display: block; min-height: 44px; margin: 34px auto 0; padding: 0 22px; border: 2px solid currentColor; border-radius: 22px; background: none; color: inherit; font: inherit; font-weight: 600; cursor: pointer; }
 .pause[hidden] { display: none; }

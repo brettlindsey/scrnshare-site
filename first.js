@@ -1,5 +1,5 @@
 // The first view: a window from the picture stands under the sentence. Scrolling grows it until it is the whole picture,
-// and site/far.js takes over from there. With Reduce Motion it cuts from one to the other.
+// and site/far.js, which must load first, takes over from there. With Reduce Motion it cuts from one to the other.
 (() => {
   const scene = document.querySelector('.scene'), svg = scene.querySelector('svg');
   const poster = scene.querySelector('.poster'), title = poster.querySelector('h1'), buy = poster.querySelector('.buy');
@@ -28,10 +28,13 @@
       from: narrow.matches ? [W * .08, Math.max(H * .665, under), W * .84] : [W * .535, Math.max(H * .5, below), W * .43],
     };
   };
-  const draw = () => {
+  let begun, ready = false;
+  const draw = (q, now) => {
+    if (risen < 1 && ready && now) {
+      begun ??= now;
+      risen = 1 - (1 - clamp((now - begun) / 1200)) ** 4;
+    }
     const { W, H, w, h, left, x, y, a, b, from } = size;
-    let q = clamp(scrollY / (H * .95));
-    if (still.matches) q = q < .5 ? 0 : 1;
     const t = part(q, 0, 1), rest = 1 - part(q, .15, .95), k = mix(from[2] / a, 1, t);
     const px = mix(from[0] - left, x, t), py = mix(from[1], y, t) + (1 - risen) * H * .6 * (1 - t);
     svg.style.transform = q < 1 ? `translate(${px - x * k}px, ${py - y * k}px) scale(${k})` : '';
@@ -39,28 +42,18 @@
     svg.style.overflow = q < 1 ? 'visible' : ''; // on a phone the window is wider than the part of the picture that shows
     title.style.transform = `translateY(${-t * H * .5}px)`;
     poster.style.opacity = 1 - part(q, .72, .96);
+    return ready && risen < 1;
+  };
+  const aim = () => {
+    const q = clamp(scrollY / (size.H * .95));
+    return still.matches ? Math.round(q) : q;
   };
 
   measure();
-  draw();
-  if (!still.matches) {
-    let begun;
-    const rise = (now) => {
-      begun ??= now + 250;
-      const x = clamp((now - begun) / 1100);
-      risen = 1 - (1 - x) ** 3;
-      draw();
-      if (x < 1) requestAnimationFrame(rise);
-    };
-    requestAnimationFrame(rise);
-  }
-  let asked = false;
-  addEventListener('scroll', () => {
-    if (asked) return;
-    asked = true;
-    requestAnimationFrame(() => { asked = false; draw(); });
-  }, { passive: true });
-  const again = () => { measure(); draw(); };
-  addEventListener('resize', again);
-  document.fonts.ready.then(again);
+  const move = glide(aim, draw);
+  addEventListener('resize', () => { measure(); move(); });
+  // The window rises once the headline has its font, so nothing shifts under it on the way, but it doesn't wait long.
+  const rise = () => { measure(); ready = true; move(); };
+  document.fonts.ready.then(rise);
+  setTimeout(rise, 600);
 })();

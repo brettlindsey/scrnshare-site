@@ -1,6 +1,29 @@
 // The home page's picture: your Mac stays home while you go from the couch to the other side of the world. Six drawings,
-// each with a gap that the one before fits into; scrolling pulls the camera back. With Reduce Motion it cuts from one
+// each with a gap that the one before fits into; scrolling pulls the camera back, and it glides to where the scroll says
+// instead of jumping with each notch of a mouse wheel. With Reduce Motion it cuts from one
 // drawing to the next. Everything is drawn here, so there is nothing to download but this file.
+
+// Follows a value that changes with the scroll: draws it every frame, closing most of the gap in a tenth of a second.
+// A leap of more than a screen, as when a reload returns to where you were, is not followed: it's there at once.
+// aim() says where to be. draw(at, now) may return true to be drawn again even when it's there. Also used by first.js.
+const glide = (aim, draw) => {
+  const still = matchMedia('(prefers-reduced-motion: reduce)');
+  let at = aim(), then = 0, asked = false, was = scrollY;
+  const step = (now) => {
+    asked = false;
+    const to = aim(), leap = Math.abs(scrollY - was) > innerHeight * 1.2;
+    was = scrollY;
+    at = still.matches || leap || Math.abs(to - at) < .0004 ? to : at + (to - at) * (1 - Math.exp(-(then ? Math.min(now - then, 50) : 16) / 85));
+    const more = draw(at, now);
+    if (at !== to || more) { then = now; ask(); } else then = 0;
+  };
+  const ask = () => { if (!asked) { asked = true; requestAnimationFrame(step); } };
+  addEventListener('scroll', ask, { passive: true });
+  draw(at, 0);
+  ask();
+  return ask;
+};
+
 (() => {
   const svg = document.querySelector('#far');
   const still = matchMedia('(prefers-reduced-motion: reduce)');
@@ -47,7 +70,7 @@
   // p is how far the story has got: 0 the Mac's screen, 1 the couch, 2 the backyard, up to 5.
   let top = 0;
   const draw = (p) => {
-    const j = Math.min(L.length - 2, Math.floor(p)), l = L[j + 1], t = part(p - j, .22, .86);
+    const j = Math.min(L.length - 2, Math.floor(p)), l = L[j + 1], x = p - j, t = part(x, .2, 1); // rests while the words are read, so the next drawing's edge doesn't show early, then takes its time
     if (top !== j + 1) {
       top = j + 1;
       svg.replaceChildren(l.g);
@@ -69,23 +92,25 @@
   if (svg.dataset.at) { draw(Number(svg.dataset.at)); return; } // one still drawing, for the share picture
 
   const steps = [...document.querySelectorAll('.step')];
-  let last = -1;
-  const run = () => {
-    const middles = steps.map((s) => { const r = s.getBoundingClientRect(); return r.top + r.height / 2; });
-    const line = innerHeight / 2;
-    let p = 0;
-    middles.forEach((m, i) => { if (line >= m) p = i + (i + 1 < middles.length ? clamp((line - m) / (middles[i + 1] - m)) : 0); });
-    if (still.matches) p = Math.round(p);
+  let marks = []; // where each step's middle and bottom are on the page, measured once so scrolling never waits for layout
+  const measure = () => {
+    marks = steps.map((s) => { const r = s.getBoundingClientRect(); return { middle: scrollY + r.top + r.height / 2, bottom: scrollY + r.bottom }; });
+  };
+  const aim = () => {
+    const line = scrollY + innerHeight / 2;
     // On narrow screens the words sit under the picture, so they fade before they would slide over it. The last ones leave with it.
     steps.forEach((s, i) => {
-      const words = s.firstElementChild;
-      words.style.opacity = narrow.matches && i + 1 < steps.length ? clamp(1.1 - (innerHeight - words.getBoundingClientRect().bottom) / (innerHeight * .08)) : 1;
+      const risen = Math.max(0, scrollY + innerHeight - marks[i].bottom);
+      s.firstElementChild.style.opacity = narrow.matches && i + 1 < steps.length ? clamp(1.1 - risen / (innerHeight * .08)) : 1;
     });
-    if (p !== last) draw(last = p);
+    const i = marks.filter((m) => line >= m.middle).length - 1;
+    if (i < 0) return 0;
+    const p = i + 1 < marks.length ? i + (line - marks[i].middle) / (marks[i + 1].middle - marks[i].middle) : i;
+    return still.matches ? Math.round(p) : p;
   };
-  let asked = false;
-  const soon = () => { if (!asked) { asked = true; requestAnimationFrame(() => { asked = false; run(); }); } };
-  addEventListener('scroll', soon, { passive: true });
-  addEventListener('resize', soon);
-  run();
+  measure();
+  const move = glide(aim, draw);
+  const again = () => { measure(); move(); };
+  addEventListener('resize', again);
+  document.fonts.ready.then(again);
 })();
