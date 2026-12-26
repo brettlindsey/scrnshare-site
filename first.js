@@ -1,7 +1,7 @@
 // The first view: a window from the picture stands under the sentence. Scrolling grows it until it is the whole picture,
 // and site/far.js, which must load first, takes over from there. With Reduce Motion it cuts from one to the other.
 (() => {
-  const scene = document.querySelector('.scene'), svg = scene.querySelector('svg');
+  const scene = document.querySelector('.scene'), svg = scene.querySelector('#far'), hint = scene.querySelector('.hint');
   const poster = scene.querySelector('.poster'), title = poster.querySelector('h1'), buy = poster.querySelector('.buy');
   const still = matchMedia('(prefers-reduced-motion: reduce)');
   const narrow = matchMedia('(max-width: 820px) and (min-height: 561px), (max-width: 560px)');
@@ -42,12 +42,23 @@
     svg.style.overflow = q < 1 ? 'visible' : ''; // on a phone the window is wider than the part of the picture that shows
     title.style.transform = `translateY(${-t * H * .5}px)`;
     poster.style.opacity = 1 - part(q, .72, .96);
+    poster.style.pointerEvents = q > .96 ? 'none' : ''; // so nothing on it can be tapped once it can't be seen
     return ready && risen < 1;
   };
   const aim = () => {
     const q = clamp(scrollY / (size.H * .95));
     return still.matches ? Math.round(q) : q;
   };
+
+  const look = () => hint.classList.toggle('gone', scrollY > 24);
+  addEventListener('scroll', look, { passive: true });
+  look();
+  hint.addEventListener('click', (e) => {
+    e.preventDefault();
+    const start = document.querySelector('#start');
+    start.focus({ preventScroll: true }); // the arrow is about to go, so keyboards and screen readers carry on from there
+    start.scrollIntoView({ block: 'center', behavior: still.matches ? 'auto' : 'smooth' });
+  });
 
   measure();
   const move = glide(aim, draw);

@@ -88,6 +88,9 @@ p { text-wrap: pretty; }
 @media (forced-colors: active) { .lines i { background: CanvasText; forced-color-adjust: none; } } /* Windows' high-contrast mode drops backgrounds */
 @media (prefers-reduced-motion: reduce) { .lines i { transition: none; } .menu nav { animation: none; } .menu::details-content { transition: none; } }
 .top :focus-visible, .story :focus-visible { outline-color: #fff; }
+.story .poster :focus-visible { outline-color: var(--ink); }
+.white-words .story .poster :focus-visible { outline-color: #fff; }
+#start:focus { outline: none; } /* the arrow moves the reading place here */
 
 /* Home: the words scroll past a picture that stays put. site/far.js draws the picture. */
 
@@ -98,7 +101,7 @@ p { text-wrap: pretty; }
 .home .top :focus-visible { outline-color: var(--ink); }
 .story { position: relative; color: #fff; }
 .scene { position: sticky; top: 0; height: 100vh; height: 100lvh; overflow: hidden; background: var(--plum); }
-.scene svg { position: absolute; left: 0; top: 0; width: 100%; height: 100%; transform-origin: 0 0; will-change: transform; }
+.scene #far { position: absolute; left: 0; top: 0; width: 100%; height: 100%; transform-origin: 0 0; will-change: transform; }
 
 /* The first view: one sentence on a plain color, with a window from the picture under it. site/first.js grows the window until
    it is the whole picture. */
@@ -106,6 +109,13 @@ p { text-wrap: pretty; }
 .poster, .poster h1 { will-change: transform, opacity; }
 .poster h1 { max-width: 10.6em; font-size: min(9.6vw, 16.4vh); text-wrap: wrap; }
 .poster .buy { position: absolute; left: var(--side-l); bottom: 5vh; bottom: calc(5vh + 100lvh - 100svh); } /* above the browser's own bars */
+.poster .buy { display: flex; align-items: center; justify-content: space-between; right: calc(46.5vw + 28px); } /* the arrow stands beside the window */
+/* A small arrow that dips now and then: there is more below. It goes once you scroll. */
+.hint { display: grid; place-items: center; width: 44px; height: 54px; border-radius: 12px; color: inherit; transition: opacity .35s, visibility .35s; }
+.hint.gone { opacity: 0; visibility: hidden; }
+.hint svg { width: 30px; height: 30px; animation: dip 2.8s 2s ease-in-out infinite; }
+@keyframes dip { 0%, 45%, 100% { transform: translateY(-3px); } 70% { transform: translateY(6px); } }
+@media (prefers-reduced-motion: reduce) { .hint svg { animation: none; } }
 .poster p { margin: 0; }
 .home .poster .store { margin: 0; background: var(--ink); color: #fff; }
 /* Apple's own badge, unchanged. It and the last section's link are hidden until the app is out. */
@@ -115,6 +125,8 @@ p { text-wrap: pretty; }
 .home a.store { text-decoration: none; }
 .open { height: 130vh; }
 .steps { position: relative; margin-top: -100vh; margin-top: -100lvh; }
+.scene #far, .steps { pointer-events: none; } /* they lie over the first view, whose links need the taps */
+.step > div { pointer-events: auto; }
 .step { min-height: 170vh; display: flex; align-items: center; padding: 0 var(--side-r) 0 var(--side-l); }
 .step.first { min-height: 130vh; }
 .step > div { width: min(40vw, 640px); padding: clamp(20px, 2.6vw, 40px); border-radius: 34px; background: var(--plum); }
@@ -216,18 +228,19 @@ p { text-wrap: pretty; }
 
 /* Wide screens: the picture sits a little to the right, clear of the words. */
 @media (min-width: 821px) and (min-height: 561px) {
-  .scene svg { width: 114%; }
+  .scene #far { width: 114%; }
   .step > div { width: clamp(330px, 36vw, 600px); }
   .step h1, .step h2 { font-size: clamp(40px, 5.2vw, 92px); }
 }
 
 /* Phones, a folded iPhone Duo and an upright iPad: the picture on top, the words under it. */
 @media (max-width: 820px) and (min-height: 561px), (max-width: 560px) {
-  .scene svg { height: 72%; }
+  .scene #far { height: 72%; }
   .step { align-items: flex-end; min-height: 140vh; padding: 0; }
   .open { height: 200vh; } /* the first words wait until the picture is whole */
   .poster h1 { font-size: min(15.4vw, 9.6vh); }
-  .poster .buy { position: static; margin-top: 20px; }
+  .poster .buy { position: static; margin: 20px calc(8vw - var(--side-r)) 0 0; } /* as far as the window's right edge */
+  .home .poster .store { padding: 10px min(20px, 4vw); font-size: min(18px, 4.4vw); }
   .step > div { position: sticky; bottom: 0; width: 100%; border-radius: 0; padding: 22px var(--side-r) 30px var(--side-l); }
   .step h1, .step h2 { font-size: clamp(40px, 12vw, 88px); }
   .step p { margin-top: 12px; }
@@ -241,7 +254,8 @@ p { text-wrap: pretty; }
 /* Phones on their side: the words on the left, the picture on the right. */
 @media (max-height: 560px) and (min-width: 561px) {
   .poster h1 { font-size: 12.5vh; }
-  .scene svg { width: 54%; margin-left: 46%; }
+  .home .poster .store { padding: 10px min(20px, 2.1vw); font-size: min(18px, 2.35vw); }
+  .scene #far { width: 54%; margin-left: 46%; }
   .step > div { width: calc(46vw - var(--side-l) - 20px); padding: 0; border-radius: 0; }
   .step h1, .step h2 { font-size: clamp(28px, 4.8vw, 56px); }
   .step p { font-size: 16px; margin-top: 8px; }
