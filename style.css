@@ -121,9 +121,8 @@ p { text-wrap: pretty; }
 .badge { display: inline-block; border-radius: 10px; }
 .poster .soon { flex: 1; margin-left: 14px; font-size: 16px; font-weight: 700; line-height: 1.15; }
 @media (max-width: 374px) { .poster .soon { font-size: 14px; } }
-@media (max-width: 640px) and (min-width: 561px) and (max-height: 560px) { .poster .soon { display: none; } } /* no room; the last section says it too */
+@media (max-width: 640px) and (min-width: 561px) and (max-height: 560px) { .poster .soon { display: none; } } /* no room; the badge alone fits */
 .badge img { display: block; width: auto; height: 54px; }
-.store[hidden] { display: none !important; }
 .home a.store { text-decoration: none; }
 .open { height: 130vh; }
 .steps { position: relative; margin-top: -100vh; margin-top: -100lvh; }
