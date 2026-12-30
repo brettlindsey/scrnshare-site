@@ -2,118 +2,13 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'">
-<meta name="referrer" content="strict-origin-when-cross-origin">
-<title>ScrnShare Support</title>
-<meta name="description" content="Help with setting up your Mac, connecting, away from home, and your ScrnShare purchase.">
-<link rel="canonical" href="https://scrnshare.co/support/">
-<meta property="og:type" content="website">
-<meta property="og:site_name" content="ScrnShare">
-<meta property="og:title" content="ScrnShare Support">
-<meta property="og:description" content="Help with setting up your Mac, connecting, away from home, and your ScrnShare purchase.">
-<meta property="og:url" content="https://scrnshare.co/support/">
-<meta property="og:image" content="https://scrnshare.co/img/share.png">
-<meta property="og:image:width" content="1200">
-<meta property="og:image:height" content="630">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#3b1c5e">
-<link rel="icon" href="/img/icon.svg" type="image/svg+xml">
-<link rel="apple-touch-icon" href="/img/icon-180.png">
-<link rel="stylesheet" href="/style.css">
-<script src="/menu.js" defer></script>
-<script src="/mail.js" defer></script>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="canonical" href="https://screenshar.ing/support/">
+<script src="/forward.js"></script>
+<meta http-equiv="refresh" content="0; url=https://screenshar.ing/support/">
+<title>screenshar.ing</title>
 </head>
 <body>
-<a class="skip" href="#main">Skip to content</a>
-
-<header class="top">
-  <div class="wrap">
-    <a class="brand" href="/"><svg viewBox="20 23.5 60 53" fill="currentColor" aria-hidden="true"><rect x="20" y="23.5" width="28.5" height="25.5" rx="5.2"/><g opacity=".5"><rect x="51.5" y="23.5" width="28.5" height="25.5" rx="5.2"/><rect x="20" y="51" width="28.5" height="25.5" rx="5.2"/><rect x="51.5" y="51" width="28.5" height="25.5" rx="5.2"/></g></svg>ScrnShare</a>
-    <details class="menu">
-      <summary aria-label="Menu"><span class="lines" aria-hidden="true"><i></i><i></i><i></i></span></summary>
-      <nav aria-label="Site">
-        <a href="/support/" aria-current="page">Support</a>
-        <a href="/privacy/">Privacy</a>
-        <a href="/terms/">Terms</a>
-      </nav>
-    </details>
-  </div>
-</header>
-
-<main id="main" class="page">
-  <div class="wrap">
-    <div class="band"><h1>Support</h1></div>
-    <p class="lead">Help with setting up, connecting and your purchase.</p>
-    <div class="contact">
-      <p>Questions or trouble? Send us an email. It helps to say which iPhone or iPad you use and which version of macOS the Mac runs.</p>
-      <p class="mailrow"><button class="mail" type="button">Email Support</button></p>
-      <noscript><p>Turn on JavaScript to see the support address.</p></noscript>
-    </div>
-
-    <h2 id="set-up">Set up your Mac</h2>
-    <ol>
-      <li>On the Mac, open System Settings, then General, then Sharing.</li>
-      <li>Turn on Screen Sharing.</li>
-      <li>Click the <span aria-label="info">ⓘ</span> button next to it and check that your user is allowed to connect.</li>
-    </ol>
-    <p>If Remote Management is on, it covers Screen Sharing: allow your user under its <span aria-label="info">ⓘ</span> instead.</p>
-    <p>You sign in with the user name and password you use at the Mac itself.</p>
-
-    <h2 id="find">Your Mac doesn’t show up, or won’t connect</h2>
-    <ul>
-      <li>Put your iPhone or iPad on the same Wi-Fi network as the Mac.</li>
-      <li>Let ScrnShare find devices on your network: on iPhone or iPad, open Settings, then Privacy &amp; Security, then Local Network, and turn on ScrnShare.</li>
-      <li>Make sure the Mac is awake. ScrnShare can wake a sleeping Mac on your home network once you set it up. On the Mac, turn on Wake for network access in System Settings, then Energy (on a laptop, Battery, then Options). Then press and hold the Mac in ScrnShare, tap Edit, and type its network address under Wake. On the Mac, that’s the Wi-Fi or Ethernet address in System Settings, then General, About, System Report, Network.</li>
-      <li>If a connection hangs, turn Screen Sharing off and on again on the Mac.</li>
-      <li>You can also add a Mac yourself: tap + and type its name or address, such as <code>studio.local</code>.</li>
-    </ul>
-
-    <h2 id="away">Away from home</h2>
-    <p>ScrnShare reaches your Mac away from home through Tailscale, a separate app that links your own devices into a private network. It’s free for personal use.</p>
-    <ol>
-      <li>Install Tailscale on the Mac and on your iPhone or iPad, sign in to the same account on both, and turn it on on both.</li>
-      <li>Keep the Mac awake, with Tailscale running.</li>
-      <li>While you’re still at home, with Tailscale on, connect to the Mac once in ScrnShare. It remembers how to reach the Mac from anywhere. A Mac you added by its Tailscale name or address is ready right away. For one you added by its address at home, type its Tailscale name under Away from Home in its info screen.</li>
-    </ol>
-    <p>The same steps are in ScrnShare under Settings, then Away from Home. Tailscale encrypts everything between your devices. The screen sharing built into the Mac doesn’t, so ScrnShare won’t connect to a Mac over the open internet without it. For Tailscale sign-in problems, see <a href="https://tailscale.com/kb">Tailscale’s help</a>.</p>
-
-    <h2 id="use">Using your Mac</h2>
-    <ul>
-      <li>Slide one finger to move the pointer, tap to click, tap with two fingers to right-click, and slide two fingers to scroll. The full list is in Settings, then Trackpad &amp; Gestures.</li>
-      <li>To touch the Mac screen directly, tap ••• and choose Pointer, then Direct Touch.</li>
-      <li>The keyboard button opens a whole Mac keyboard, with Command, Option, Control, arrows and function keys. It has the U.S. layout.</li>
-      <li>If the Mac has more than one display, switch between them from •••, then Display.</li>
-    </ul>
-
-    <h2 id="devices">Your other iPhone and iPad</h2>
-    <p>Your list of computers syncs to your other devices through your own iCloud. Passwords don’t: ScrnShare keeps each one in the Keychain of the device you typed it on, so you sign in once on each device.</p>
-
-    <h2 id="purchase">Free trial and purchase</h2>
-    <p>Everything is free for 7 days, starting when you tap Start Free Trial. After that, opening a Mac, at home or away, needs a one-time purchase, which unlocks ScrnShare for good. It isn’t a subscription, and nothing is charged when the trial ends.</p>
-    <ul>
-      <li>One purchase covers every iPhone and iPad signed in to your Apple Account, and your family if you use Family Sharing. If it doesn’t show on another device, open Settings in ScrnShare and tap Restore Purchase.</li>
-      <li>Apple handles payment and refunds. To ask for a refund, go to <a href="https://reportaproblem.apple.com">reportaproblem.apple.com</a>.</li>
-    </ul>
-
-    <h2 id="delete">Remove a Mac or your data</h2>
-    <p>Delete a Mac in ScrnShare and it’s removed from your other devices too, along with its saved password on this device. If you delete the app first, your saved computers and groups stay in your iCloud, so delete them before the app if you want everything gone.</p>
-    <p>If you also saved a Mac password on another iPhone or iPad, turn off Remember Password in its info screen there before you delete the Mac: deleting it on one device doesn’t remove the password from the others.</p>
-
-  </div>
-</main>
-
-<footer class="foot">
-  <div class="wrap">
-    <nav aria-label="Footer">
-      <a href="/">Home</a>
-      <a href="/support/">Support</a>
-      <a href="/privacy/">Privacy</a>
-      <a href="/terms/">Terms</a>
-    </nav>
-    <p>© 2026 ScrnShare. Designed by Brett Lindsey in New York City.</p>
-    <p>Apple, Mac, macOS, iPhone, iPad, iCloud and App Store are trademarks of Apple Inc., registered in the U.S. and other countries. Tailscale is a trademark of Tailscale Inc. ScrnShare is not affiliated with or endorsed by Apple or Tailscale.</p>
-  </div>
-</footer>
+<p>This page is now at <a href="https://screenshar.ing/support/">screenshar.ing/support</a>.</p>
 </body>
 </html>
